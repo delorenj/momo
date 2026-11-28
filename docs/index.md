@@ -29,7 +29,7 @@ repo yet** — the working behavior lives in the skill and gets lifted here.
 - **Ticket Board:** Plane, workspace `33god`, identifier `MOMO` (`state: planned`)
 - **Memory:** Hindsight, one bank per project (`momo` bank)
 - **Events:** Bloodbank (NATS/dapr) — decision provenance tagged against The Pillars
-- **Secrets:** 1Password via `op inject -i .env.op > .env`
+- **Secrets:** DeLoSecrets via `op inject -i .env.op > .env`
 - **Versioning:** git tags (mise-versioning)
 
 ## Generated Documentation
@@ -65,7 +65,7 @@ Before this scan, the project had no `docs/` content. The hand-authored product 
 
 ### Prerequisites
 
-`mise`, `op` (1Password CLI), `git`, BMAD v6.10.1 (installed under `_bmad/`), and access to
+`mise`, `op` (`op` CLI), `git`, BMAD v6.10.1 (installed under `_bmad/`), and access to
 the `33god` Plane workspace.
 
 ### Setup

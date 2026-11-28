@@ -38,7 +38,7 @@ momo/
 │   │   ├── link-agentfiles.sh   # 🟡 symlinks AGENTS.md → CLAUDE.md/GEMINI.md (no-ops: no AGENTS.md)
 │   │   └── versioning.sh        # 🟡 mise-versioning engine (bump/check/sync)
 │   └── version-files.conf       # 🟡 versioning manifest: `gittag .` (version via git tags only)
-├── .env.op                 # 🟡 1Password references (op inject → .env); committed
+├── .env.op                 # 🟡 DeLoSecrets references (op inject → .env); committed
 ├── .env                    # 🟡 materialized secrets (gitignored, do NOT commit)
 ├── .copier-answers.yml     # 🟡 copier provenance (src: pjangler/templates/commonproject)
 ├── .gitignore              # 🟡 ignores .env* except .env.op
@@ -146,7 +146,7 @@ Bloodbank, memory ↔ Hindsight) is described in [architecture.md](./architectur
 - **`mise.toml`**: env, enter-hooks, and tasks (versioning, agent-file linking, hindsight).
 - **`.project.json`**: pjangler identity — ticket provider `plane`, workspace `33god`,
   identifier `MOMO`, `board_id` empty, `state: planned`, reconcile automation disabled.
-- **`.env.op`**: 1Password secret references (`op://DeLoSecrets/...`), inject-materialized.
+- **`.env.op`**: DeLoSecrets secret references (`op://DeLoSecrets/...`), inject-materialized.
 - **`.copier-answers.yml`**: copier template provenance (never edit manually).
 - **`.mise/version-files.conf`**: version sources — `gittag .` (git tags are the version).
 - **`_bmad/bmm/config.yaml`** / **`_bmad/config.toml`**: BMAD module + install config

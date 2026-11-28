@@ -183,7 +183,7 @@ auditable and lets other components (Candystore persistence, Holocene control pl
 
 ### Secrets & config
 
-Secrets flow through **1Password** (`op inject -i .env.op > .env` on `mise enter`). Nothing
+Secrets flow through **DeLoSecrets** (`op inject -i .env.op > .env` on `mise enter`). Nothing
 sensitive is committed (`.env` is gitignored; `.env.op` holds only references).
 
 ## 8. Relationship to Hermes (the autonomous twin)

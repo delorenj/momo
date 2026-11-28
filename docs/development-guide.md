@@ -12,7 +12,7 @@ scaffold** guide.
 | Tool | Why | Notes |
 |---|---|---|
 | [`mise`](https://mise.jdx.dev) | task runner, env, tool versions | Drives everything via `mise.toml` |
-| [`op` (1Password CLI)](https://developer.1password.com/docs/cli/) | secrets | `op inject` materializes `.env` on enter |
+| `op` CLI (served by op-router; DeLoSecrets) | secrets | `op inject` materializes `.env` on enter |
 | `git` | versioning | version is derived from **git tags** |
 | BMAD Method v6.10.1 | planning/doc workflows | installed under `_bmad/` |
 | Plane access (workspace `33god`) | ticket board | project identifier `MOMO` |
@@ -29,7 +29,7 @@ mise ls              # verify
 On `mise enter`, the `[hooks].enter` block runs (see `mise.toml`):
 
 1. `.mise/scripts/link-agentfiles.sh` — symlink `AGENTS.md` → `CLAUDE.md` / `GEMINI.md`.
-2. `op inject -i .env.op > .env` — materialize secrets from 1Password.
+2. `op inject -i .env.op > .env` — materialize secrets from DeLoSecrets.
 3. `.mise/scripts/codegraph.sh` — start/refresh the codegraph index daemon.
 
 > ⚠️ Steps 1 and 3 currently **do not behave as intended** — see
@@ -38,7 +38,7 @@ On `mise enter`, the `[hooks].enter` block runs (see `mise.toml`):
 ### Secrets
 
 - Secrets are **never committed.** `.env` is gitignored; `.env.op` (committed) holds only
-  1Password references (e.g. `OPENROUTER_API_KEY=op://DeLoSecrets/openrouter/OpenCode`).
+  DeLoSecrets references (e.g. `OPENROUTER_API_KEY=op://DeLoSecrets/openrouter/OpenCode`).
 - Regenerate `.env` any time with: `op inject -i .env.op > .env`.
 - Provision the shared project Hindsight key: `mise run hindsight-setup`
   *(note: the backing script is currently missing — see gaps).*

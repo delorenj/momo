@@ -89,7 +89,7 @@ From [BRAINDUMP.md](../BRAINDUMP.md), Momo is simultaneously:
 ### Prerequisites
 
 - [`mise`](https://mise.jdx.dev) — task runner, env, and tool management (drives everything).
-- [`1Password CLI`](https://developer.1password.com/docs/cli/) (`op`) — secrets are
+- `op` CLI (DeLoSecrets via op-router) — secrets are
   materialized by `op inject -i .env.op > .env` on `mise enter`.
 - BMAD Method v6.10.1 (installed under `_bmad/`) — planning/documentation workflows.
 - Access to the **33god** Plane workspace (project identifier `MOMO`).
